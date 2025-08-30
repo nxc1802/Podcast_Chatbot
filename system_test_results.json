@@ -1,0 +1,29 @@
+{
+  "backend_health": {
+    "status": "success",
+    "embeddings": 1343,
+    "model": "models/text-embedding-004"
+  },
+  "rag_query": {
+    "status": "success",
+    "answer_length": 1698,
+    "sources_count": 3,
+    "processing_time": 4.361819,
+    "query": "Cách phát triển bản thân hiệu quả?"
+  },
+  "frontend_connection": {
+    "status": "success",
+    "title_found": true,
+    "content_length": 9241
+  },
+  "pinecone_integration": {
+    "status": "success",
+    "sources_retrieved": 2,
+    "query": "Cách phát triển bản thân hiệu quả?"
+  },
+  "summary": {
+    "total_tests": 4,
+    "passed_tests": 4,
+    "success_rate": "100.0%"
+  }
+}

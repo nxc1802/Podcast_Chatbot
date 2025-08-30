@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  # Backend API
+  backend:
+    build: .
+    container_name: better-version-ai-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-AIzaSyBIOCwsdNeI3YYibk2oQg06Ax9FeM2HvaA}
+      - PINECONE_API_KEY=${PINECONE_API_KEY:-pcsk_42RWNr_BH9zjs4pEtow5jTq6dSD84ELcqtg3j9w38n9CSZnaKDV1Fz4iN4zaiU453feer2}
+      - PINECONE_HOST=${PINECONE_HOST:-https://podcast-j8zdde2.svc.aped-4627-b74a.pinecone.io}
+      - BACKEND_HOST=0.0.0.0
+      - BACKEND_PORT=8000
+      - DEBUG=false
+    volumes:
+      - ./scraped_videos:/app/scraped_videos:ro
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/v1/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    restart: unless-stopped
+    networks:
+      - app-network
+
+  # Frontend (Nginx)
+  frontend:
+    image: nginx:alpine
+    container_name: better-version-ai-frontend
+    ports:
+      - "3000:80"
+    volumes:
+      - ./frontend/static:/usr/share/nginx/html:ro
+      - ./docker/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - backend
+    restart: unless-stopped
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  embeddings_data:
+    driver: local

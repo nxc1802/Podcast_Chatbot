@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Better Version - AI Podcast Assistant</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-brain"></i>
+                    <span>Better Version</span>
+                </div>
+                <nav class="nav">
+                    <a href="#home" class="nav-link active">Trang chủ</a>
+                    <a href="#about" class="nav-link">Giới thiệu</a>
+                    <a href="#chat" class="nav-link">AI Assistant</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">
+                        Khám phá tri thức 
+                        <span class="gradient-text">phát triển bản thân</span>
+                        cùng AI
+                    </h1>
+                    <p class="hero-description">
+                        Tìm kiếm và khám phá kiến thức từ hàng trăm video của kênh Better Version 
+                        thông qua AI assistant thông minh. Nhận được câu trả lời chính xác với 
+                        nguồn trích dẫn đầy đủ.
+                    </p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" onclick="scrollToChat()">
+                            <i class="fas fa-comments"></i>
+                            Bắt đầu trò chuyện
+                        </button>
+                        <button class="btn btn-secondary" onclick="scrollToAbout()">
+                            <i class="fas fa-info-circle"></i>
+                            Tìm hiểu thêm
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="floating-card">
+                        <i class="fas fa-lightbulb"></i>
+                        <span>Phát triển bản thân</span>
+                    </div>
+                    <div class="floating-card delay-1">
+                        <i class="fas fa-heart"></i>
+                        <span>Tâm linh</span>
+                    </div>
+                    <div class="floating-card delay-2">
+                        <i class="fas fa-leaf"></i>
+                        <span>Sống tối giản</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Về Better Version AI</h2>
+                <p class="section-description">
+                    Trợ lý AI được đào tạo từ nội dung kênh Better Version
+                </p>
+            </div>
+            <div class="about-grid">
+                <div class="about-card">
+                    <div class="card-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>AI Thông minh</h3>
+                    <p>Sử dụng Gemini AI và embedding technology để hiểu và trả lời câu hỏi một cách chính xác</p>
+                </div>
+                <div class="about-card">
+                    <div class="card-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3>Cơ sở tri thức</h3>
+                    <p>Được training từ hàng trăm video về phát triển bản thân, tâm linh và lối sống tích cực</p>
+                </div>
+                <div class="about-card">
+                    <div class="card-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>Tìm kiếm semantic</h3>
+                    <p>Hiểu ý nghĩa câu hỏi và tìm thông tin liên quan nhất, không chỉ khớp từ khóa</p>
+                </div>
+                <div class="about-card">
+                    <div class="card-icon">
+                        <i class="fas fa-quote-left"></i>
+                    </div>
+                    <h3>Trích dẫn nguồn</h3>
+                    <p>Mỗi câu trả lời đều có kèm theo nguồn video gốc để bạn có thể xem chi tiết</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chat Section -->
+    <section id="chat" class="chat-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Trò chuyện với AI</h2>
+                <p class="section-description">
+                    Đặt câu hỏi về phát triển bản thân, tâm linh, hoặc bất kỳ chủ đề nào từ Better Version
+                </p>
+            </div>
+            
+            <div class="chat-container">
+                <!-- Chat Messages -->
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message bot-message">
+                        <div class="message-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="message-content">
+                            <p>Xin chào! Tôi là AI assistant của Better Version. Tôi có thể giúp bạn tìm hiểu về phát triển bản thân, tâm linh, và nhiều chủ đề thú vị khác từ các video của kênh. Hãy đặt câu hỏi cho tôi!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Suggested Questions -->
+                <div class="suggested-questions" id="suggestedQuestions">
+                    <h4>Câu hỏi gợi ý:</h4>
+                    <div class="suggestion-buttons">
+                        <button class="suggestion-btn" onclick="askSuggestedQuestion('Cách phát triển bản thân hiệu quả nhất là gì?')">
+                            Cách phát triển bản thân hiệu quả?
+                        </button>
+                        <button class="suggestion-btn" onclick="askSuggestedQuestion('Làm thế nào để vượt qua khó khăn trong cuộc sống?')">
+                            Vượt qua khó khăn như thế nào?
+                        </button>
+                        <button class="suggestion-btn" onclick="askSuggestedQuestion('Làm sao để có được hạnh phúc thực sự?')">
+                            Hạnh phúc thực sự là gì?
+                        </button>
+                        <button class="suggestion-btn" onclick="askSuggestedQuestion('Cách xây dựng thói quen tốt')">
+                            Xây dựng thói quen tốt
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Chat Input -->
+                <div class="chat-input-container">
+                    <div class="chat-input">
+                        <input 
+                            type="text" 
+                            id="messageInput" 
+                            placeholder="Đặt câu hỏi của bạn..." 
+                            onkeypress="handleKeyPress(event)"
+                        >
+                        <button id="sendButton" onclick="sendMessage()">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-brain"></i>
+                    <span>Better Version AI</span>
+                </div>
+                <div class="footer-links">
+                    <a href="https://youtube.com/@betterversionvn" target="_blank">
+                        <i class="fab fa-youtube"></i>
+                        YouTube Channel
+                    </a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Better Version AI. Powered by Gemini AI & Advanced RAG Technology.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Loading Modal -->
+    <div id="loadingModal" class="modal">
+        <div class="modal-content">
+            <div class="loading-spinner"></div>
+            <p>Đang tìm kiếm thông tin...</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
